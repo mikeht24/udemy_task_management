@@ -1,0 +1,39 @@
+<article class="task-input">
+  <h2>Add Task</h2>
+  <form #taskForm="ngForm" (ngSubmit)="onSubmit(taskForm)">
+    <label>
+      Title
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="title"
+        placeholder="Enter task title"
+        required
+      />
+    </label>
+
+    <label>
+      Summary
+      <textarea
+        name="summary"
+        [(ngModel)]="summary"
+        placeholder="Describe the task"
+        required
+      ></textarea>
+    </label>
+
+    <label>
+      Due Date (optional)
+      <input
+        type="date"
+        name="dueDate"
+        [(ngModel)]="dueDate"
+      />
+    </label>
+
+    <div class="actions">
+      <button type="submit" [disabled]="taskForm.invalid">Save Task</button>
+      <button type="button" (click)="onCancel(taskForm)">Cancel</button>
+    </div>
+  </form>
+</article>
