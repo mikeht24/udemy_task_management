@@ -16,5 +16,6 @@
   </ul>
   } @else {
   <p>Keine Nutzer vorhanden.</p>
-  } TASKS OF THAT USER
+  }
+  <app-tasks [userId]="selectedUserId" />
 </main>

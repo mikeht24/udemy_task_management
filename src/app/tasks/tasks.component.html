@@ -1,1 +1,30 @@
-<p>tasks works!</p>
+@if (!userId) {
+  <p>Please select a user to view tasks.</p>
+} @else {
+  <div class="tasks-header">
+    <h2>Tasks</h2>
+    <button type="button" (click)="openTaskDialog()">Add Task</button>
+  </div>
+
+  @if (tasksForUser.length === 0) {
+    <p>No tasks assigned.</p>
+  } @else {
+    <div id="tasks">
+      <ul>
+        @for (task of tasksForUser; track task.id) {
+          <li>
+            <app-task [task]="task" (taskCompleted)="removeTask($event)" />
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (isTaskDialogOpen) {
+    <div class="dialog-backdrop" (click)="closeTaskDialog()">
+      <div class="dialog" (click)="$event.stopPropagation()">
+        <app-task-input (addTask)="onAddTask($event)" (cancel)="closeTaskDialog()" />
+      </div>
+    </div>
+  }
+}
